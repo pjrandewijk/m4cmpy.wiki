@@ -47,7 +47,108 @@ separate arguments, including deliberately empty ones.
 - `llabel` places LaTeX labels alongside the components.
 - `line to O` closes the circuit; `dot` and `ground` finish the return node.
 
-## Generate the figure
+## Step by step: m4, pic, LaTeX, PostScript, PDF
+
+This is the sequence from the original article. `pym4` and `pppic` take the
+place of GNU m4 and dpic and accept the same input; `latex`, `dvips` and
+`ps2pdf` come from your TeX distribution.
+
+### 1. Expand the macros into pic code
+
+pym4 must be able to find `pstricks.m4` and the rest of Circuit Macros. Point
+`M4PATH` at the library downloaded by `m4cm --get-cm` (or at your own copy), then
+run pym4:
+
+```powershell
+$env:M4PATH = "$env:LOCALAPPDATA\m4cmpy\circuit_macros"
+pym4 ex0.m4cm -o ex0.pic
+```
+
+In 2020 this was `m4 ex0.m4cm > ex0.pic`. If `pstricks.m4` cannot be found, pym4
+stops with:
+
+```text
+pym4: ex0.m4cm: cannot open `pstricks.m4': No such file or directory
+```
+
+Otherwise `ex0.pic` now holds the circuit with all macros, such as `source`,
+`inductor`, `ebox` and `ground`, expanded into pic code. Like m4, pym4 only
+expands macros; it does not check the pic syntax.
+
+Use `-o` in Windows PowerShell 5.1: its `>` writes UTF-16 files, which pppic and
+LaTeX cannot read. In cmd, bash or PowerShell 7, `pym4 ex0.m4cm > ex0.pic` works
+as before. If the `pym4` or `pppic` command is not found, use `python -m pym4` or
+`python -m pppic` instead.
+
+### 2. Compile the pic code to PSTricks
+
+```powershell
+pppic -p ex0.pic -o ex0.tex
+```
+
+In 2020 this was `dpic -p ex0.pic > ex0.tex`. `ex0.tex` contains a `pspicture`
+environment that can be included in any LaTeX document that loads PSTricks.
+Syntax errors are reported here; leaving out the `to` in `line to O`, for
+example, gives:
+
+```text
+pppic error: a number was expected, not a position [near: ...]
+```
+
+### 3. Include the picture in a LaTeX document
+
+Save this as `Example_0.tex` beside `ex0.tex`:
+
+```latex
+\documentclass[dvips]{article}
+\usepackage{pstricks}
+\usepackage{times}
+\pagestyle{empty}
+\begin{document}
+\begin{figure}[hbt]
+  \begin{center}
+    \input{ex0}
+    \caption{Our first M4 Circuit Macro picture.}
+  \end{center}
+\end{figure}
+\end{document}
+```
+
+The original article used `\include{ex0}`; `\input` is the better choice for a
+picture, because `\include` always starts a new page.
+
+### 4. LaTeX to DVI, PostScript and PDF
+
+```powershell
+latex Example_0.tex
+dvips -q Example_0.dvi
+ps2pdf Example_0.ps
+```
+
+PSTricks draws with PostScript, so a DVI viewer may show the labels in the wrong
+place; they are correct in `Example_0.ps` and `Example_0.pdf`. A
+"Transparency operations ignored" warning from `ps2pdf` does not affect this
+figure. pdfLaTeX cannot compile this document, because PSTricks needs the
+DVI-to-PostScript route.
+
+The second page of the original article used `dpic -g` to produce PGF/TikZ code
+for pdfLaTeX instead. pppic only produces PSTricks, so that variant still needs dpic.
+
+## All in one step: m4cm
+
+`m4cm` runs the same chain for you. Instead of a full page, it produces a
+standalone figure cropped to the picture:
+
+| Step | By hand | m4cm |
+|---|---|---|
+| m4 to pic | `pym4` (was `m4`) | pym4 |
+| pic to TeX | `pppic -p` (was `dpic -p`) | pppic |
+| LaTeX document | `Example_0.tex` | the template `default.ltx`, or the built-in one |
+| TeX to DVI | `latex` | `latex` |
+| DVI to PostScript | `dvips` | `dvips`, then Ghostscript crops it to an EPS |
+| PostScript to PDF | `ps2pdf` | `epstopdf` |
+| PNG and JPG | | Ghostscript |
+| SVG | | `dvisvgm`, from the DVI |
 
 Open a terminal in the folder containing `ex0.m4cm`. For a PDF:
 
@@ -79,7 +180,9 @@ not remove an EPS left over from an earlier run.
 
 ## Include the PDF in a LaTeX document
 
-Save this as `Example_0.tex` beside `ex0.pdf`:
+Because the figure is now a finished, cropped PDF, any document can include it,
+including one compiled with pdfLaTeX. Save this as `Example_0b.tex` beside
+`ex0.pdf`:
 
 ```latex
 \documentclass{article}
@@ -96,22 +199,8 @@ Save this as `Example_0.tex` beside `ex0.pdf`:
 Compile it with:
 
 ```powershell
-pdflatex Example_0.tex
+pdflatex Example_0b.tex
 ```
-
-The main document can use pdfLaTeX because it includes the finished PDF.
-m4cmpy's internal PSTricks document still follows the LaTeX/DVI/PostScript
-pipeline; it is not compiled directly with pdfLaTeX.
-
-## Understanding the original manual workflow
-
-The 2020 article ran GNU m4, then `dpic -p`, then LaTeX, `dvips`, and PDF
-conversion as separate commands. This made the individual stages visible but
-required manual intermediate-file management.
-
-Version 4 performs macro expansion with `pym4`, pic compilation with `pppic`,
-and the TeX/conversion steps automatically. GNU m4 and dpic commands from the
-old article are not required to build this example.
 
 If conversion fails, see [troubleshooting](Getting-Started-Part-IV#troubleshooting)
 before continuing.
