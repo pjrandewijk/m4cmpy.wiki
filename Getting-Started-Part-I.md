@@ -59,7 +59,18 @@ Any plain-text editor works, including VS Code,
 [Kile](https://kile.sourceforge.io/).
 The repository contains
 [syntax-highlighting definitions](https://github.com/pjrandewijk/m4cmpy/tree/master/Syntax%20Highlighting)
-for several editors.
+for VS Code, Notepad++, Kate/Kile and Programmer's Notepad 2, covering the m4
+builtins, the pic keywords and all Circuit Macros 11.1 macros.
+
+For VS Code, download
+[m4cm-1.0.0.vsix](https://github.com/pjrandewijk/m4cmpy/raw/master/Syntax%20Highlighting/VS%20Code/m4cm-1.0.0.vsix),
+then in the Extensions view choose **...** > **Install from VSIX...** and select
+the file. `.m4cm` files are then highlighted; to highlight your `.m4` macro
+libraries as well, add this to your settings:
+
+```json
+"files.associations": { "*.m4": "m4cm" }
+```
 
 Save diagram sources with the `.m4cm` extension. Reserve `.m4` for reusable macro
 libraries if following the convention used in these tutorials.

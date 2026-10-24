@@ -9,7 +9,7 @@ It follows the circuit in the original tutorial and the repository's
 Create a working folder and save the following as `ex0.m4cm` using a plain-text
 editor. Ensure that the editor does not append `.txt`.
 
-```text
+```pic
 .PS
 
 include(pstricks.m4)
