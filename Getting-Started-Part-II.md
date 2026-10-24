@@ -11,14 +11,12 @@ m4cm --version
 m4cm --help
 ```
 
-Check that the reported version is 4.0.0 or a compatible newer release.
-If the package index supplies an older version, install the current source
-checkout instead.
+The version should be 4.0.0 or newer.
 
 ### Install from a local checkout
 
-From the root of the **m4cmpy source repository**, not the separate wiki
-repository, run:
+To try unreleased changes or to work on m4cmpy itself, run this from the root of
+the **m4cmpy source repository**, not the separate wiki repository:
 
 ```powershell
 python -m pip install -e .

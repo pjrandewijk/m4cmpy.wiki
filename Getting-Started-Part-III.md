@@ -74,8 +74,8 @@ To keep only the PDF:
 m4cm -p -d ex0.m4cm
 ```
 
-The `-d` option omits the generated EPS from the returned output when another
-format is requested. It does not remove an EPS left over from an earlier run.
+The `-d` option deletes the EPS once the other formats have been made. It does
+not remove an EPS left over from an earlier run.
 
 ## Include the PDF in a LaTeX document
 

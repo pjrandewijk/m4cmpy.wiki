@@ -12,13 +12,14 @@ Circuit description (.m4cm)
     -> pym4: expand the Circuit Macros into pic code
     -> pppic: compile pic code into PSTricks
     -> LaTeX: typeset a temporary document and produce DVI
+    -> dvisvgm: optional SVG
     -> dvips and Ghostscript: produce a cropped EPS figure
     -> optional PDF, PNG, or JPG conversion
-
-The DVI document can also be converted to SVG with dvisvgm.
 ```
 
-The Python dependencies `pym4` and `pppic` are installed with m4cmpy. Circuit
+[pym4](https://github.com/pjrandewijk/pym4) and
+[pppic](https://github.com/pjrandewijk/pppic) are separate Python packages that
+are installed automatically with m4cmpy; both can also be used on their own. Circuit
 Macros itself is a separate library, downloadable with `m4cm --get-cm`.
 
 ## What changed since the 2020 articles?
@@ -34,7 +35,10 @@ Macros itself is a separate library, downloadable with `m4cm --get-cm`.
 
 A TeX distribution and Ghostscript are still needed. MiKTeX supplies Ghostscript
 as `mgs`; other installations may need a separate Ghostscript installation.
-Version 4 uses the PSTricks workflow internally, not a PGF/TikZ backend.
+Version 4 uses the PSTricks workflow internally, not a PGF/TikZ backend: diagrams
+must use `include(pstricks.m4)`. A diagram that includes `pgf.m4`, such as
+[ex1.m4cm](https://github.com/pjrandewijk/m4cmpy/blob/master/My%20Examples/ex1.m4cm),
+needs the legacy script below.
 
 The old script remains in
 [legacy/m4cm.py](https://github.com/pjrandewijk/m4cmpy/blob/master/legacy/m4cm.py).

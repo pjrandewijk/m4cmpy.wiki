@@ -30,9 +30,9 @@ m4cm --version
 m4cm --get-cm
 ```
 
-These pages describe version 4. If your installed release is older, follow the
-[source installation instructions](Getting-Started-Part-II#install-from-a-local-checkout).
-Then create the example in [Part III](Getting-Started-Part-III) and run:
+This installs m4cmpy together with its two companion packages, `pym4` and
+`pppic`, and downloads Circuit Macros. Then create the example in
+[Part III](Getting-Started-Part-III) and run:
 
 ```powershell
 m4cm -p -n -s ex0.m4cm
@@ -41,6 +41,9 @@ m4cm -p -n -s ex0.m4cm
 ## Project links
 
 - [Source code and README](https://github.com/pjrandewijk/m4cmpy)
+- [m4cmpy on PyPI](https://pypi.org/project/m4cmpy/)
+- [pym4](https://github.com/pjrandewijk/pym4), the Python replacement for GNU m4
+- [pppic](https://github.com/pjrandewijk/pppic), the Python replacement for `dpic -p`
 - [Example circuits](https://github.com/pjrandewijk/m4cmpy/tree/master/My%20Examples)
 - [Report a problem](https://github.com/pjrandewijk/m4cmpy/issues)
 - [Circuit Macros on CTAN](https://ctan.org/pkg/circuit-macros)

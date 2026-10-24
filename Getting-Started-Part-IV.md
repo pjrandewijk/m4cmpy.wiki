@@ -104,6 +104,7 @@ style files; start with the built-in template if those files are not installed.
 | Option | Purpose |
 |---|---|
 | `-I DIR` | Add an m4 include directory; repeat for multiple directories |
+| `--get-cm` | Download or refresh Circuit Macros from CTAN |
 | `--tex-bin DIR` | Specify the TeX executable directory |
 | `-q` | Reduce output while retaining progress |
 | `-Q` | Suppress normal progress output; errors are still reported |
