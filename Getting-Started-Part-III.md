@@ -135,76 +135,13 @@ DVI-to-PostScript route.
 The second page of the original article used `dpic -g` to produce PGF/TikZ code
 for pdfLaTeX instead. pppic only produces PSTricks, so that variant still needs dpic.
 
-## All in one step: m4cm
+## Next: automate it
 
-`m4cm` runs the same chain for you. Instead of a full page, it produces a
-standalone figure cropped to the picture:
+Running each tool by hand shows what happens at every stage, but it is tedious
+for more than one figure. [Part IV](Getting-Started-Part-IV) shows how `m4cm`
+runs the whole chain in one command and produces standalone, cropped figures.
 
-| Step | By hand | m4cm |
-|---|---|---|
-| m4 to pic | `pym4` (was `m4`) | pym4 |
-| pic to TeX | `pppic` (was `dpic -p`) | pppic |
-| LaTeX document | `Example_0.tex` | the template `default.ltx`, or the built-in one |
-| TeX to DVI | `latex` | `latex` |
-| DVI to PostScript | `dvips` | `dvips`, then Ghostscript crops it to an EPS |
-| PostScript to PDF | `ps2pdf` | `epstopdf` |
-| PNG and JPG | | Ghostscript |
-| SVG | | `dvisvgm`, from the DVI |
-
-Open a terminal in the folder containing `ex0.m4cm`. For a PDF:
-
-```powershell
-m4cm -p ex0.m4cm
-```
-
-On success, the folder contains `ex0.eps` and `ex0.pdf`. EPS is retained by
-default, even when another format is requested.
-
-For PDF, transparent PNG, and SVG together:
-
-```powershell
-m4cm -p -n -s ex0.m4cm
-```
-
-This produces `ex0.eps`, `ex0.pdf`, `ex0.png`, and `ex0.svg`.
-Open the PDF in your viewer or the SVG in a browser. You should see the closed
-circuit with labels for the source voltage, inductor reactance, and load impedance.
-
-To keep only the PDF:
-
-```powershell
-m4cm -p -d ex0.m4cm
-```
-
-The `-d` option deletes the EPS once the other formats have been made. It does
-not remove an EPS left over from an earlier run.
-
-## Include the PDF in a LaTeX document
-
-Because the figure is now a finished, cropped PDF, any document can include it,
-including one compiled with pdfLaTeX. Save this as `Example_0b.tex` beside
-`ex0.pdf`:
-
-```latex
-\documentclass{article}
-\usepackage{graphicx}
-\begin{document}
-\begin{figure}[htbp]
-  \centering
-  \includegraphics{ex0.pdf}
-  \caption{Our first M4 Circuit Macros picture.}
-\end{figure}
-\end{document}
-```
-
-Compile it with:
-
-```powershell
-pdflatex Example_0b.tex
-```
-
-If conversion fails, see [troubleshooting](Getting-Started-Part-IV#troubleshooting)
-before continuing.
+If a step fails, see [troubleshooting](Getting-Started-Part-IV#troubleshooting).
 
 ---
 

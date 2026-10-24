@@ -1,8 +1,69 @@
 # Part IV - Automating figure creation
 
-Once [your first circuit](Getting-Started-Part-III) builds, the same `m4cm`
-command can generate several formats, process multiple diagrams, and use custom
-LaTeX templates.
+[Part III](Getting-Started-Part-III) built the first circuit by hand, one tool at
+a time. The `m4cm` command automates that whole chain, and can also generate
+several formats, process multiple diagrams, and use custom LaTeX templates.
+
+## All in one step: m4cm
+
+`m4cm` runs the same steps as Part III. Instead of a full page, it produces a
+standalone figure cropped to the picture:
+
+| Step | By hand (Part III) | m4cm |
+|---|---|---|
+| m4 to pic | `pym4` (was `m4`) | pym4 |
+| pic to TeX | `pppic` (was `dpic -p`) | pppic |
+| LaTeX document | `Example_0.tex` | the template `default.ltx`, or the built-in one |
+| TeX to DVI | `latex` | `latex` |
+| DVI to PostScript | `dvips` | `dvips`, then Ghostscript crops it to an EPS |
+| PostScript to PDF | `ps2pdf` | `epstopdf` |
+| PNG and JPG | | Ghostscript |
+| SVG | | `dvisvgm`, from the DVI |
+
+`m4cm` finds Circuit Macros by itself (see [Part II](Getting-Started-Part-II)),
+so `M4PATH` is not needed. Open a terminal in the folder containing `ex0.m4cm`.
+For a PDF:
+
+```powershell
+m4cm -p ex0.m4cm
+```
+
+On success, the folder contains `ex0.eps` and `ex0.pdf`. EPS is retained by
+default, even when another format is requested.
+
+For PDF, transparent PNG, and SVG together:
+
+```powershell
+m4cm -p -n -s ex0.m4cm
+```
+
+This produces `ex0.eps`, `ex0.pdf`, `ex0.png`, and `ex0.svg`.
+Open the PDF in your viewer or the SVG in a browser. You should see the closed
+circuit with labels for the source voltage, inductor reactance, and load impedance.
+
+## Include the PDF in a LaTeX document
+
+Because the figure is a finished, cropped PDF, any document can include it,
+including one compiled with pdfLaTeX. Save this as `Example_0b.tex` beside
+`ex0.pdf`:
+
+```latex
+\documentclass{article}
+\usepackage{graphicx}
+\begin{document}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics{ex0.pdf}
+  \caption{Our first M4 Circuit Macros picture.}
+\end{figure}
+\end{document}
+```
+
+Compile it with:
+
+```powershell
+pdflatex Example_0b.tex
+```
 
 ## Choose output formats
 
@@ -20,7 +81,11 @@ Combine format options as needed:
 
 ```powershell
 m4cm -p -n -j -s ex0.m4cm
+m4cm -p -d ex0.m4cm
 ```
+
+The second command keeps only the PDF: `-d` deletes the EPS once the other
+formats have been made. It does not remove an EPS left over from an earlier run.
 
 PNG and JPG are raster formats; PDF and SVG are preferable when a figure must
 scale without losing detail. SVG outlines avoid dependence on the viewer's

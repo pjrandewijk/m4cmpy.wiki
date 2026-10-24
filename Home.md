@@ -14,8 +14,8 @@ for **m4cmpy 4.0.0**. Windows examples use PowerShell.
 |---|---|
 | [I - What you need](Getting-Started-Part-I) | Python, a TeX distribution, Circuit Macros, and an editor |
 | [II - Installation and configuration](Getting-Started-Part-II) | Install m4cmpy, locate the tools, and configure macro libraries |
-| [III - Your first circuit](Getting-Started-Part-III) | Write a circuit description and generate your first figure |
-| [IV - Automating figure creation](Getting-Started-Part-IV) | Output formats, batch conversion, templates, and troubleshooting |
+| [III - Your first circuit](Getting-Started-Part-III) | Write a circuit description and build it step by step with pym4, pppic and LaTeX |
+| [IV - Automating figure creation](Getting-Started-Part-IV) | Do it all in one step with `m4cm`: output formats, batch conversion, templates, and troubleshooting |
 
 For a short overview of the processing pipeline and the differences from the
 original script, see [M4 Circuit Macros using Python](M4-Circuit-Macros-using-Python).
