@@ -83,10 +83,11 @@ as before. If the `pym4` or `pppic` command is not found, use `python -m pym4` o
 ### 2. Compile the pic code to PSTricks
 
 ```powershell
-pppic -p ex0.pic -o ex0.tex
+pppic ex0.pic -o ex0.tex
 ```
 
-In 2020 this was `dpic -p ex0.pic > ex0.tex`. `ex0.tex` contains a `pspicture`
+In 2020 this was `dpic -p ex0.pic > ex0.tex`. pppic always produces PSTricks,
+so it needs no `-p` (it still accepts one). `ex0.tex` contains a `pspicture`
 environment that can be included in any LaTeX document that loads PSTricks.
 Syntax errors are reported here; leaving out the `to` in `line to O`, for
 example, gives:
@@ -142,7 +143,7 @@ standalone figure cropped to the picture:
 | Step | By hand | m4cm |
 |---|---|---|
 | m4 to pic | `pym4` (was `m4`) | pym4 |
-| pic to TeX | `pppic -p` (was `dpic -p`) | pppic |
+| pic to TeX | `pppic` (was `dpic -p`) | pppic |
 | LaTeX document | `Example_0.tex` | the template `default.ltx`, or the built-in one |
 | TeX to DVI | `latex` | `latex` |
 | DVI to PostScript | `dvips` | `dvips`, then Ghostscript crops it to an EPS |
