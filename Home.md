@@ -1,4 +1,4 @@
-# M4 Circuit Macros using Python
+# M4 Circuit Macros with Python Automation
 
 Create circuit diagrams as code, then turn them into standalone EPS, PDF, PNG,
 JPG, or SVG figures with **m4cmpy**.
