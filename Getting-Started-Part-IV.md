@@ -50,6 +50,7 @@ including one compiled with pdfLaTeX. Save this as `Example_0b.tex` beside
 ```latex
 \documentclass{article}
 \usepackage{graphicx}
+\usepackage{mathpazo}
 \begin{document}
 \begin{figure}[htbp]
   \centering
