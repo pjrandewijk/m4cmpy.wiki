@@ -132,10 +132,11 @@ place; they are correct in `Example_0.ps` and `Example_0.pdf`. A
 figure. pdfLaTeX cannot compile this document, because PSTricks needs the
 DVI-to-PostScript route.
 
+
 The second page of the original article used `dpic -g` to produce PGF/TikZ code
 for pdfLaTeX instead. pppic only produces PSTricks, so that variant still needs dpic.
 
-<img width="1000" alt="Example_0" src="https://github.com/user-attachments/assets/ec793846-2a62-4778-b59e-341d328d122d" />
+<img width="797" height="238" alt="Example_0" src="https://github.com/user-attachments/assets/179e787b-1dc1-44b3-a8c9-3d7b0edeb58d" />
 
 ## Next: automate it
 
