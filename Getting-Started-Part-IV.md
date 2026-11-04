@@ -66,6 +66,9 @@ Compile it with:
 pdflatex Example_0b.tex
 ```
 
+<img width="917" height="275" alt="Example_0a" src="https://github.com/user-attachments/assets/9a64c608-a8c6-4b67-8713-1c9b9cb9a2e0" />
+
+
 ## Choose output formats
 
 | Option | Output |
