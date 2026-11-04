@@ -41,21 +41,20 @@ This produces `ex0.eps`, `ex0.pdf`, `ex0.png`, and `ex0.svg`.
 Open the PDF in your viewer or the SVG in a browser. You should see the closed
 circuit with labels for the source voltage, inductor reactance, and load impedance.
 
-## Include the PDF in a LaTeX document
+## Include the EPS in a LaTeX document
 
-Because the figure is a finished, cropped PDF, any document can include it,
-including one compiled with pdfLaTeX. Save this as `Example_0b.tex` beside
+Because the figure is now an encapsulated postscript, i.e. EPS, graphic, one can include it as a graphic and not as a .tex file, and compile it with LaTeX. Save this as `Example_0b.tex` beside
 `ex0.pdf`:
 
 ```latex
-\documentclass{article}
+\documentclass[dvips]{article}
 \usepackage{graphicx}
 \usepackage{mathpazo}
 \begin{document}
 \begin{figure}[htbp]
   \centering
-  \includegraphics{ex0.pdf}
-  \caption{Our first M4 Circuit Macros picture.}
+  \includegraphics{ex0.eps}
+  \caption{Our first M4 Circuit Macro picture, included as an EPS graphic (latex and dvips).}
 \end{figure}
 \end{document}
 ```
